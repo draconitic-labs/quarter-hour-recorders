@@ -2,6 +2,8 @@
 
 Four recorders for Kalshi's 15-minute crypto markets. They only read: none of them can place an order.
 
+They're part of [Quarter Hour](https://flintglade.com/quarter-hour/), a free set of software and recordings for these markets.
+
 | Folder | What it records | Needs |
 |---|---|---|
 | [`archivist/`](#archivist) | Best bid and ask, spot price, targets, results and trade totals for every 15-minute crypto market. About 20 MB a day | Nothing. No key or account |
