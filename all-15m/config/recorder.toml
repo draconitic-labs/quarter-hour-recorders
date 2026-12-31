@@ -1,0 +1,47 @@
+schema_version = 1
+
+[kalshi]
+rest_base = "https://external-api.kalshi.com/trade-api/v2"
+websocket_url = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
+key_id_file = "secrets/key-id.json"
+private_key_file = "secrets/private-key.pem"
+market_refresh_seconds = 120
+series_refresh_seconds = 21600
+rest_minimum_interval_seconds = 5
+rest_429_backoff_seconds = 120
+rest_maximum_backoff_seconds = 1800
+
+[spot]
+coinbase_websocket_url = "wss://ws-feed.exchange.coinbase.com"
+coinbase_products_url = "https://api.exchange.coinbase.com/products"
+kraken_websocket_url = "wss://ws.kraken.com/v2"
+kraken_products_url = "https://api.kraken.com/0/public/AssetPairs"
+product_refresh_seconds = 86400
+candidate_assets = [
+  "ADA",
+  "BCH",
+  "BNB",
+  "BTC",
+  "DOGE",
+  "ETH",
+  "HYPE",
+  "NEAR",
+  "SOL",
+  "TON",
+  "XRP",
+  "ZEC",
+]
+
+[recording]
+directory = "recordings/all-kalshi-15m"
+runtime_directory = "runtime/all-kalshi-15m"
+sample_interval_ms = 1000
+status_interval_seconds = 5
+flush_interval_seconds = 1
+rotation_seconds = 3600
+rotation_max_bytes = 536870912
+queue_max_records = 50000
+minimum_free_gib = 20
+
+[privacy]
+record_private_account = false

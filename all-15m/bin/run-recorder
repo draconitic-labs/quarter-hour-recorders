@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RECORDER_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+exec /usr/bin/python3 \
+  "$RECORDER_ROOT/code/all_kalshi_15m_recorder.py" \
+  --config "$RECORDER_ROOT/config/recorder.toml" \
+  "$@"

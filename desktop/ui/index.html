@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Quarter Hour Recorder</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar" data-drag-region>
+    <section class="brand" data-drag-region>
+      <span class="mark">✳</span>
+      <div>
+        <p class="eyebrow">BTC / SOL / ETH / HYPE · KALSHI + PUBLIC VENUE + PREDICTION STREAMS</p>
+        <h1>QUARTER HOUR <span>RECORDER</span></h1>
+      </div>
+    </section>
+    <section class="headline" data-drag-region>
+      <p class="eyebrow">CAPTURE STATE</p>
+      <strong id="capture-state">READY</strong>
+      <small id="session-id">NO SESSION</small>
+    </section>
+    <section class="top-stats" data-drag-region>
+      <div><span>FRAMES</span><strong id="total-frames">0</strong></div>
+      <div><span>RAW BYTES</span><strong id="total-bytes">0 B</strong></div>
+      <div><span>ACTIVE GROUPS</span><strong id="active-groups">0 / 4</strong></div>
+    </section>
+    <section class="actions">
+      <button id="capture-button" class="primary">START</button>
+      <button id="group-btc" class="group-toggle" data-group="btc">BTC</button>
+      <button id="group-solana" class="group-toggle" data-group="solana">SOL</button>
+      <button id="group-eth" class="group-toggle" data-group="eth">ETH</button>
+      <button id="group-hype" class="group-toggle" data-group="hype">HYPE</button>
+      <button id="minimize-button" class="window-button" aria-label="Minimize">—</button>
+      <button id="maximize-button" class="window-button" aria-label="Maximize or restore" title="Maximize or restore; F11 toggles full screen">&#x25A1;</button>
+      <button id="close-button" class="window-button danger" aria-label="Close">×</button>
+    </section>
+  </header>
+
+  <main>
+    <section class="status-strip">
+      <div><span class="status-dot" id="engine-dot"></span> ENGINE <strong id="engine-status">IDLE</strong></div>
+      <div>WRITE <strong>LOSSLESS / BLOCKING</strong></div>
+      <div>ORDER ROUTES <strong class="safe">ABSENT</strong></div>
+      <div>REST POLL <strong id="poll-rate">250 MS</strong></div>
+      <div id="notice">DISPLAY ONLY · NO ORDER ROUTES</div>
+    </section>
+
+    <nav class="market-tabs" id="market-tabs">
+      <span class="market-tabs-label">MARKET VIEW</span>
+      <button class="market-tab active" data-group="btc">BTC</button>
+      <button class="market-tab" data-group="solana">SOL</button>
+      <button class="market-tab" data-group="eth">ETH</button>
+      <button class="market-tab" data-group="hype">HYPE</button>
+    </nav>
+
+    <section class="workspace">
+      <div class="graphs">
+        <article class="panel graph-panel probability-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">OFFICIAL KALSHI DISPLAYED VALUES</p>
+              <h2>KALSHI ODDS / DISPLAYED QUOTES</h2>
+            </div>
+            <div class="panel-meta">
+              <span id="official-window">60 S WINDOW</span>
+              <span id="official-range">0% — 100%</span>
+            </div>
+          </header>
+          <div id="official-legend" class="graph-legend"></div>
+          <canvas id="official-canvas"></canvas>
+          <footer class="panel-footer">
+            <span>NEAREST-TERM 15M MARKET PER COIN · REST POLLED</span>
+            <span>PROBABILITY IS NEVER MIXED WITH USD</span>
+          </footer>
+        </article>
+
+        <article class="panel graph-panel probability-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">CONTRACT BOOKS + EXECUTION PRICE</p>
+              <h2>KALSHI ORDER BOOK DELTAS</h2>
+            </div>
+            <div class="panel-meta">
+              <span id="kalshi-window">60 S WINDOW</span>
+              <span id="kalshi-range">0% — 100%</span>
+            </div>
+          </header>
+          <div id="kalshi-legend" class="graph-legend"></div>
+          <canvas id="kalshi-canvas"></canvas>
+          <footer class="panel-footer">
+            <span>ONE LINE PER MARKET TICKER</span>
+            <span>BOOK MID FROM orderbook_delta + TRADE PRINTS</span>
+          </footer>
+        </article>
+
+        <article class="panel graph-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">DIRECT VENUE DEPTH / ADAPTIVE USD AXIS</p>
+              <h2>ORDER BOOK WITNESSES</h2>
+            </div>
+            <div class="panel-meta">
+              <span id="book-window">60 S WINDOW</span>
+              <span id="book-range">WAITING FOR DATA</span>
+            </div>
+          </header>
+          <div id="book-legend" class="graph-legend"></div>
+          <canvas id="book-canvas"></canvas>
+          <footer class="panel-footer">
+            <span>BEST AVAILABLE MID FROM EACH RAW BOOK FEED</span>
+            <span>ROLLING TIME · SMOOTH RANGE · NO CROSS-SOURCE MATH</span>
+          </footer>
+        </article>
+
+        <article class="panel graph-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">REFERENCE + LEADER + SLOW CONTEXT</p>
+              <h2>VENDOR VALUE STREAMS</h2>
+            </div>
+            <div class="panel-meta">
+              <span id="vendor-window">60 S WINDOW</span>
+              <span id="vendor-range">WAITING FOR DATA</span>
+            </div>
+          </header>
+          <div id="vendor-legend" class="graph-legend"></div>
+          <canvas id="vendor-canvas"></canvas>
+          <footer class="panel-footer">
+            <span>REDUNDANT FEEDS REMAIN INDEPENDENT</span>
+            <span>KALSHI RELAYS · COINBASE · HYPERLIQUID · OKX · BITGET · GATE · DYDX</span>
+          </footer>
+        </article>
+      </div>
+
+      <aside class="panel source-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">INDEPENDENT RAW CATEGORIES</p>
+            <h2>SOURCE STATE</h2>
+          </div>
+          <span id="source-count" class="counter">0</span>
+        </header>
+        <div class="source-filter">
+          <label for="source-search">FILTER</label>
+          <input id="source-search" autocomplete="off" placeholder="source / group / category">
+        </div>
+        <div id="source-list" class="source-list"></div>
+      </aside>
+    </section>
+
+    <section class="panel planned-panel">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">KNOWN BUT NOT FALSELY ENABLED</p>
+          <h2>ACCOUNT / ENTITLEMENT SOURCES STILL NEEDED</h2>
+        </div>
+      </header>
+      <div id="planned-list" class="planned-list"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

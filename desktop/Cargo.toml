@@ -1,0 +1,32 @@
+[package]
+name = "quarter-hour-recorder"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Desktop recorder for Kalshi's 15-minute crypto markets and the exchanges around them"
+license = "MIT"
+
+[[bin]]
+name = "quarter-hour-recorder"
+path = "src/main.rs"
+
+[build-dependencies]
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rsa = { version = "0.9", features = ["pem", "sha2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+signature = "2"
+tungstenite = { version = "0.28", features = ["rustls-tls-native-roots"] }
+url = { version = "2", features = ["serde"] }
+wisp = { git = "https://github.com/draconitic-labs/wisp" }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
+
+[profile.release]
+opt-level = 2

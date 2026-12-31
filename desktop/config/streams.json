@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "server": {
+    "bind_host": "127.0.0.1",
+    "bind_port": 8791,
+    "open_browser": false
+  },
+  "recorder": {
+    "flush_interval_ms": 250,
+    "graph_points_per_source": 900
+  },
+  "groups": [
+    {
+      "id": "btc",
+      "label": "BITCOIN",
+      "enabled_by_default": true,
+      "kalshi_series": [
+        "KXBTC15M",
+        "KXBTCD"
+      ],
+      "kalshi_underlying": "Crypto.BTC/USD",
+      "cfbenchmarks_index": "BRTI",
+      "coinbase_product": "BTC-USD",
+      "kraken_symbol": "BTC/USD",
+      "pyth_pro_feed_id": 1,
+      "market_color": "#f7931a",
+      "free_streams": {
+        "coinbase": [
+          "BTC-USD"
+        ],
+        "hyperliquid": [
+          "BTC"
+        ],
+        "okx": [
+          "BTC-USDT"
+        ],
+        "bitget": [
+          "BTCUSDT"
+        ],
+        "gate": [
+          "BTC_USDT"
+        ],
+        "dydx": [
+          "BTC-USD"
+        ],
+        "prediction_keywords": [
+          "BTC",
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "id": "solana",
+      "label": "SOLANA",
+      "enabled_by_default": true,
+      "kalshi_series": [
+        "KXSOL15M",
+        "KXSOLD"
+      ],
+      "kalshi_underlying": "Crypto.SOL/USD",
+      "cfbenchmarks_index": null,
+      "coinbase_product": "SOL-USD",
+      "kraken_symbol": "SOL/USD",
+      "pyth_pro_feed_id": 0,
+      "market_color": "#9945ff",
+      "free_streams": {
+        "coinbase": [
+          "SOL-USD"
+        ],
+        "hyperliquid": [
+          "SOL"
+        ],
+        "okx": [
+          "SOL-USDT"
+        ],
+        "bitget": [
+          "SOLUSDT"
+        ],
+        "gate": [
+          "SOL_USDT"
+        ],
+        "dydx": [
+          "SOL-USD"
+        ],
+        "prediction_keywords": [
+          "SOL",
+          "Solana"
+        ]
+      }
+    },
+    {
+      "id": "eth",
+      "label": "ETHEREUM",
+      "enabled_by_default": true,
+      "kalshi_series": [
+        "KXETH15M",
+        "KXETHD"
+      ],
+      "kalshi_underlying": "Crypto.ETH/USD",
+      "cfbenchmarks_index": null,
+      "coinbase_product": "ETH-USD",
+      "kraken_symbol": "ETH/USD",
+      "pyth_pro_feed_id": 2,
+      "market_color": "#627eea",
+      "free_streams": {
+        "coinbase": [
+          "ETH-USD"
+        ],
+        "hyperliquid": [
+          "ETH"
+        ],
+        "okx": [
+          "ETH-USDT"
+        ],
+        "bitget": [
+          "ETHUSDT"
+        ],
+        "gate": [
+          "ETH_USDT"
+        ],
+        "dydx": [
+          "ETH-USD"
+        ],
+        "prediction_keywords": [
+          "ETH",
+          "Ethereum"
+        ]
+      }
+    },
+    {
+      "id": "hype",
+      "label": "HYPE",
+      "enabled_by_default": true,
+      "kalshi_series": [
+        "KXHYPE15M"
+      ],
+      "kalshi_underlying": "",
+      "cfbenchmarks_index": "HYPEUSD_RTI",
+      "coinbase_product": "HYPE-USD",
+      "kraken_symbol": "HYPE/USD",
+      "pyth_pro_feed_id": 0,
+      "market_color": "#32e6c5",
+      "free_streams": {
+        "coinbase": [
+          "HYPE-USD"
+        ],
+        "hyperliquid": [
+          "HYPE"
+        ],
+        "okx": [
+          "HYPE-USDT"
+        ],
+        "bitget": [
+          "HYPEUSDT"
+        ],
+        "gate": [
+          "HYPE_USDT"
+        ],
+        "dydx": [],
+        "prediction_keywords": [
+          "HYPE"
+        ]
+      }
+    }
+  ],
+  "rest_poll_ms": 250,
+  "discovery_interval_ms": 5000,
+  "planned_sources": []
+}

@@ -1,0 +1,35 @@
+generation = "sidecar-v5-20260728"
+archive_root = "/tmp/kalshi-archivist-sidecar-example"
+canonical_archive_root = "/tmp/kalshi-archivist-example"
+canonical_process_name = "kalshi-archivist-current"
+flush_interval_s = 5
+chunk_interval_s = 30
+health_interval_s = 30
+canonical_scan_interval_s = 30
+min_free_gb = 5.0
+
+[kalshi_public]
+rest_base = "https://external-api.kalshi.com/trade-api/v2"
+series_cache = "/tmp/kalshi-archivist-example/series_cache.json"
+cycle_s = 15
+discovery_refresh_s = 120
+metadata_refresh_s = 3600
+
+[coinbase]
+enabled = true
+ws_url = "wss://ws-feed.exchange.coinbase.com"
+
+[kraken]
+enabled = true
+ws_url = "wss://ws.kraken.com/v2"
+
+# The authenticated session is fail-closed. It is not enabled by default and
+# accepts only environment-variable indirection; secret values never belong in
+# this file, logs, manifests, or archive records.
+[kalshi_authenticated]
+enabled = false
+ws_url = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
+key_id_env = "KALSHI_SIDECAR_READ_KEY_ID"
+private_key_path_env = "KALSHI_SIDECAR_READ_KEY_PATH"
+credential_class_env = "KALSHI_SIDECAR_CREDENTIAL_CLASS"
+required_credential_class = "read_only_market_data"

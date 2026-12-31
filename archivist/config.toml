@@ -1,0 +1,24 @@
+# kalshi-archivist — set-and-forget. No keys. No orders. Just memory.
+
+[feeds]
+kalshi_rest_base = "https://external-api.kalshi.com/trade-api/v2"
+coinbase_ws_url = "wss://ws-feed.exchange.coinbase.com"
+book_poll_ms = 3000        # deliberately slower than the trading bots
+discovery_poll_s = 60
+hourly_poll_s = 30
+trades_poll_ms = 3000       # one shared unauthenticated REST request
+public_min_request_ms = 75  # global governor: at most 13.3 public GETs/s
+
+[discovery]
+category = "Crypto"
+frequency = "fifteen_min"
+rescan_s = 86400            # startup + daily; new series are added without restart
+exclude_series = ["KXCRYPTOCOMP15M", "KXCRYPTOLEAD15M"]
+
+[archive]
+root_dir = "data"
+flush_interval_s = 30      # crash loses at most this much
+min_free_gb = 5.0          # stop writing if the disk gets this low
+max_data_gb = 20.0         # stop writing if the archive exceeds this (years away)
+monthly_compaction = true
+compact_after_days = 45    # complete UTC months older than this are tar+zstd compacted
